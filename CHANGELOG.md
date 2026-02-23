@@ -1,5 +1,9 @@
 # PrettyTable 1.0.1 and newer
 
+- Standardized exception messages: removed exclamation marks, replaced mid-sentence
+  bangs with periods, and ensured wording is consistent. Validation routines now
+  carry proper docstrings and type annotations so that runtime errors are clearer.
+
 See GitHub Releases:
 
 - https://github.com/jazzband/prettytable/releases
