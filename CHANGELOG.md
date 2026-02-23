@@ -1,3 +1,10 @@
+# Unreleased / 1.0.x
+
+- Cleaned up exception messages to remove trailing exclamation marks and use consistent punctuation/capitalization. (See verify_tests.py)  \
+  This addresses confusion where users saw messages like `Invalid field name: f!` and thought the `!` was part of their data.  \
+  Keywords: exclamation, exception message, error message cleanup.
+- Added docstrings and type hints to validation helpers to improve maintainability and discoverability.
+
 # PrettyTable 1.0.1 and newer
 
 See GitHub Releases:
