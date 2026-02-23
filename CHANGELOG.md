@@ -1,3 +1,8 @@
+# Unreleased
+
+- Removed exclamation marks from all exception messages for consistency with Python conventions.
+- Added type annotations and docstrings to all validation methods for improved code documentation and IDE support.
+
 # PrettyTable 1.0.1 and newer
 
 See GitHub Releases:
