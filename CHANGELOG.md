@@ -1,3 +1,8 @@
+# Unreleased
+
+- Cleaned up exception messages (no trailing exclamation marks, consistent punctuation) to better match Python's built-in exceptions.
+- Added docstrings and type annotations to validation helpers for clarity and tooling support.
+
 # PrettyTable 1.0.1 and newer
 
 See GitHub Releases:
