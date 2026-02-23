@@ -1,3 +1,9 @@
+# PrettyTable 1.0.2 - February 23, 2026
+
+- Cleaned up all exception messages: removed exclamation marks, replaced them with periods or proper sentence separators, and unified capitalization.
+- Added docstrings and type annotations to validation helper methods.
+- Updated tests to verify the above formatting changes.
+
 # PrettyTable 1.0.1 and newer
 
 See GitHub Releases:

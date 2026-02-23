@@ -1,0 +1,36 @@
+Role & Objective:
+You are an expert Python engineer working with the prettytable codebase. Your core goal is to clean up and standardize all exception messages in the repository while meeting additional project requirements described below.
+
+Inputs & Context:
+- The workspace root contains a Python package `src/prettytable/prettytable.py`, tests under `tests/`, a `CHANGELOG.md`, and a verification script `verify_tests.py`.
+- Exceptions currently include exclamation marks and inconsistent punctuation. Validation helper methods lack docstrings and type annotations.
+
+Step-by-Step Instructions:
+1. Inspect `src/prettytable/prettytable.py` for any `raise Exception(...)` calls and string operations that construct exception messages. Identify all messages containing exclamation marks or inconsistent punctuation/capitalization.
+2. Remove all trailing exclamation marks from messages. Replace any mid-sentence exclamation marks with periods and ensure every message begins with an uppercase letter and uses proper sentence punctuation.
+3. Update any messages that started lowercase to capitalise the first letter. Make the wording consistent with Python built-in exception style.
+4. Ensure that `!=` comparisons remain unaffected and are not treated as exclamation marks.
+5. Add explanatory docstrings and Python type annotations (parameters and/or return type) to all validation helper methods named `_validate_*` in the file.
+6. Update `CHANGELOG.md` to include a section noting that exception messages were cleaned up (exclamation marks removed, punctuation unified) and that validation methods now have docstrings and type annotations. Place this under a new version header with the current date.
+7. Create/update any necessary tests to verify the cleanup, but existing tests should already cover behavior. The repository already includes `verify_tests.py` which checks for the absence of `!`, capitalization, CHANGELOG entry, docstrings, and type hints; ensure it passes.
+8. In a fresh virtual environment, install the package in development mode (`pip install -e .`) and run the full test suite with `pytest` to ensure all tests pass. Then run `python verify_tests.py` to confirm the verification tests pass as well.
+
+Output Specification:
+- Modified `src/prettytable/prettytable.py` with cleaned exception messages, added docstrings and type annotations.
+- Updated `CHANGELOG.md` containing a clear entry about the changes.
+- All original tests and `verify_tests.py` must pass without failures when executed.
+
+Constraints & Preferences:
+- Do not introduce any new external dependencies.
+- Maintain existing functionality; changes should be purely stylistic/punctuation/documentation.
+- Follow Python style conventions for docstrings and type hints.
+
+Quality Gates:
+- Run `pytest` and ensure all tests return green.
+- Execute `python verify_tests.py -q` and confirm no failures.
+- Ensure no exception message in the source contains a `!` character when raised, and all messages start uppercase and end with a period or appropriate punctuation.
+
+Critical Instructions (must be obeyed):
+- The final result must be a self-contained code update and test execution; no multi-turn clarification is allowed.
+- All steps must be deterministic and verifiable end-to-end.
+- Only write this prompt to `final_prompt.txt` as instructed.
