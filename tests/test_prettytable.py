@@ -782,6 +782,88 @@ def test_style_invalid():
         t.set_style(ALL)
 
 
+@pytest.mark.parametrize(
+    "label, action",
+    [
+        (
+            "sortby_invalid_field",
+            lambda: _exercise_invalid_sortby(),
+        ),
+        (
+            "header_style_invalid",
+            lambda: _exercise_invalid_header_style(),
+        ),
+        (
+            "padding_width_negative",
+            lambda: _exercise_negative_padding_width(),
+        ),
+        (
+            "align_invalid",
+            lambda: _exercise_invalid_align(),
+        ),
+        (
+            "fields_invalid",
+            lambda: _exercise_invalid_fields_option(),
+        ),
+        (
+            "set_style_invalid_constant",
+            lambda: _exercise_invalid_set_style(),
+        ),
+        (
+            "from_html_one_multiple_tables",
+            lambda: _exercise_invalid_from_html_one(),
+        ),
+    ],
+)
+def test_exception_messages_are_clean(label, action):
+    """Ensure exception messages avoid exclamation marks and end with a period."""
+
+    with pytest.raises(Exception) as excinfo:
+        action()
+    message = str(excinfo.value)
+    assert "!" not in message
+    assert message.strip().endswith("."), f"Message should end with a period: {message!r}"
+
+
+def _exercise_invalid_sortby():
+    table = PrettyTable(["a", "b"])
+    table.sortby = "c"
+
+
+def _exercise_invalid_header_style():
+    table = PrettyTable(["a"])
+    table.header_style = "bogus"
+
+
+def _exercise_negative_padding_width():
+    table = PrettyTable(["a"])
+    table.padding_width = -1
+
+
+def _exercise_invalid_align():
+    table = PrettyTable(["a"])
+    table.align = "x"
+
+
+def _exercise_invalid_fields_option():
+    table = PrettyTable(["a"])
+    table.add_row(["foo"])
+    table.get_string(fields=["b"])
+
+
+def _exercise_invalid_set_style():
+    table = PrettyTable(["a"])
+    # This is an hrule style, not a table style
+    table.set_style(ALL)
+
+
+def _exercise_invalid_from_html_one():
+    table = PrettyTable(["a"])
+    table.add_row(["foo"])
+    html = table.get_html_string() + table.get_html_string()
+    from_html_one(html)
+
+
 class CsvConstructorTest(BasicTests):
     def setUp(self):
 

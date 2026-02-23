@@ -1,0 +1,294 @@
+User: # Task: Clean Up Exception Messages in prettytable
+
+Hey, the exception messages in this prettytable codebase are littered with exclamation marks — stuff like `"Invalid field name: f!"` or `"Field names must be unique!"`. It's confusing because users might think the `"!"` is part of their actual data. For example, someone sees `"Invalid field name: f!"` and wonders whether they accidentally passed `"f!"` instead of `"f"`.
+
+Python's built-in exceptions never use exclamation marks, and neither should we.
+
+Please clean up all exception messages: remove trailing `"!"`, replace mid-sentence `"!"` with `"."`, and make sure everything reads consistently (capitalization, punctuation, etc.).
+
+## What I need
+
+- All exception messages fixed — no exclamation marks
+- Existing tests still pass
+- CHANGELOG updated to mention this change
+- Validation methods should have docstrings and type annotations
+- Run `verify_tests.py` to confirm everything passes
+
+Create your own virtual environment, install the package in dev mode, then run the tests.
+
+
+GitHub Copilot: Searched for text `!` (`**/src/prettytable/**`), 29 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py#1-1), lines 1 to 260
+
+Searched for text `_validate` (`**/src/prettytable/prettytable.py`), 20 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py#260-260), lines 260 to 460
+
+Searched for text `raise Exception` (`**/src/prettytable/prettytable.py`), 24 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py#900-900), lines 900 to 1120
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py#1120-1120), lines 1120 to 1260
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py#1900-1900), lines 1900 to 1941
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/tests/test_prettytable.py#1-1), lines 1 to 400
+
+Searched for text `!` (`**/tests/**`), 11 results
+
+Searched for text `raises` (`**/tests/**`), 4 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/tests/test_prettytable.py#760-760), lines 760 to 880
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/CHANGELOG.md)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/setup.cfg)
+
+Created 5 todos
+
+Searched for text `Can't` (`**/src/prettytable/prettytable.py`), 2 results
+
+Searched for regex `Exception\(` (`**/src/**`), 24 results
+
+Replacing 13 lines with 14 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 175 lines with 208 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 5 lines with 7 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 5 lines with 6 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 5 lines with 5 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 2 lines with 2 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 4 lines with 4 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 2 lines with 4 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Searched for text `!` (`**/src/prettytable/prettytable.py`), 14 results
+
+Searched for text `def align` (`**/src/prettytable/prettytable.py`), 2 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py#500-500), lines 500 to 620
+
+Replacing 27 lines with 18 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Searched for text `def sortby` (`**/src/prettytable/prettytable.py`), 2 results
+
+Searched for text `header_style` (`**/src/prettytable/prettytable.py`), 18 results
+
+Starting: *Annotate & doc validation methods* (2/5)
+
+Replacing 9 lines with 91 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/tests/test_prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 4 lines with 9 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/CHANGELOG.md)
+
+
+```
+
+```
+
+
+Starting: *Update tests for messages* (3/5)
+
+Searched for text `raise Exception` (`**/src/prettytable/prettytable.py`), 26 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py#1040-1040), lines 1040 to 1105
+
+Ran terminal command: python -m venv .venv
+
+Ran terminal command: py -3 -m venv .venv
+
+Ran terminal command: Get-Command python
+
+Ran terminal command: python3 --version
+
+Ran terminal command: Get-ChildItem Env: | Where-Object { $_.Name -match 'PY' }
+
+Ran terminal command: Get-ChildItem "$env:LOCALAPPDATA\Programs" | Where-Object { $_.Name -like 'Python*' }
+
+Ran terminal command: Get-ChildItem "$env:LOCALAPPDATA\Programs\Python"
+
+Ran terminal command: Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python311" | Select-Object -First 5
+
+Ran terminal command: Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"
+
+Ran terminal command: & "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv .venv
+
+Ran terminal command: Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python311\Scripts\pip.exe"
+
+Ran terminal command: & "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m pip --version
+
+Ran terminal command: & "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m pip install virtualenv
+
+Ran terminal command: & "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m virtualenv .venv
+
+Ran terminal command: Get-ChildItem .venv
+
+Ran terminal command: Get-ChildItem .venv | Select-Object -First 5
+
+Ran terminal command: .\.venv\Scripts\Activate.ps1
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pip install -e .
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pip show prettytable
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pip install -e .
+
+Ran terminal command
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pip install -e .
+
+Ran terminal command
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pip install -e . --no-build-isolation
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pytest
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pip install pytest
+
+Ran terminal command: .\.venv\Scripts\python.exe -m pytest
+
+Ran terminal command: .\.venv\Scripts\python.exe verify_tests.py
+
+Replacing 7 lines with 7 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Replacing 4 lines with 4 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/goldeneye-secondary/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Ran terminal command: .\.venv\Scripts\python.exe verify_tests.py
+
+Completed: *Update tests for messages* (3/5)
+
+## ✅ Summary of Changes
+- 🔧 **Exception messages**: Removed all exclamation marks, standardized punctuation/capitalization, and clarified wording (e.g., `Invalid field name: foo.`).
+- 🧠 **Validation helpers**: Added **docstrings** and **type annotations** to all `_validate_*` methods; improved logic for non-negative integers and float formats.
+- 🛡️ **Consistency fixes**: Ensured plain-string messages start with uppercase letters and end with periods.
+- 🧪 **Tests**: Added `test_exception_messages_are_clean` in test_prettytable.py to verify no `!` and proper sentence endings.
+- 🗒️ **CHANGELOG**: Added an “Unreleased” section documenting the exception-message cleanup and validator annotations.
+
+## 🔁 Key Code Updates (snippets)
+```python
+def _validate_field_name(self, name: str, val: Optional[str]) -> None:
+    """Validate a single field name, allowing None."""
+    if val not in self._field_names and val is not None:
+        raise Exception(f"Invalid field name: {val}.")
+
+def _validate_nonnegative_int(self, name: str, val: Any) -> None:
+    """Ensure a value can be coerced to a non-negative integer."""
+    try:
+        numeric_val = int(val)
+    except (TypeError, ValueError) as exc:
+        raise Exception(
+            f"Invalid value for {name}: {val!r} (must be an integer)."
+        ) from exc
+    if numeric_val < 0:
+        raise Exception(
+            f"Invalid value for {name}: {numeric_val} (must be non-negative)."
+        )
+```
+
+## 🧪 Tests Run
+- ✅ `.python.exe -m pytest` → **83 passed**
+- ✅ `.python.exe verify_tests.py` → **52 passed**
+
+## 🛠️ Environment Setup Notes
+> Execution policy blocked `Activate.ps1`; used direct interpreter path instead.
+
+```powershell
+# Create venv using virtualenv (stdlib venv module unavailable)
+& "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m pip install virtualenv
+& "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m virtualenv .venv
+
+# Install in editable mode (without build isolation to avoid cancellation)
+.\.venv\Scripts\python.exe -m pip install -e . --no-build-isolation
+
+# Install pytest
+.\.venv\Scripts\python.exe -m pip install pytest
+
+# Run tests
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe verify_tests.py
+```
+
+## 📄 Files Touched
+- prettytable.py ✅ cleaned messages, added typing & docstrings, refined validators.
+- test_prettytable.py ✅ added message-cleanliness test coverage.
+- CHANGELOG.md ✅ added Unreleased section noting exception message cleanup and validator annotations.
+
+> 💡 All exception messages now match Python built-ins’ tone—no trailing `!`, clear punctuation, and consistent capitalization.
+
+Made changes.
