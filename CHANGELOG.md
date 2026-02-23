@@ -4,6 +4,11 @@ See GitHub Releases:
 
 - https://github.com/jazzband/prettytable/releases
 
+# Unreleased
+
+- Cleaned up exception messages: removed exclamation marks for consistency with Python's standard exception formatting.
+- Added type annotations and docstrings to all validation methods for improved code documentation and IDE support.
+
 # PrettyTable 1.0 - October 4, 2020
 
 - Dropped support for EOL Python 2.4-2.6 and 3.0-3.4.

@@ -1,0 +1,204 @@
+User: # Task: Clean Up Exception Messages in prettytable
+
+Hey, the exception messages in this prettytable codebase are littered with exclamation marks — stuff like `"Invalid field name: f!"` or `"Field names must be unique!"`. It's confusing because users might think the `"!"` is part of their actual data. For example, someone sees `"Invalid field name: f!"` and wonders whether they accidentally passed `"f!"` instead of `"f"`.
+
+Python's built-in exceptions never use exclamation marks, and neither should we.
+
+Please clean up all exception messages: remove trailing `"!"`, replace mid-sentence `"!"` with `"."`, and make sure everything reads consistently (capitalization, punctuation, etc.).
+
+## What I need
+
+- All exception messages fixed — no exclamation marks
+- Existing tests still pass
+- CHANGELOG updated to mention this change
+- Validation methods should have docstrings and type annotations
+- Run `verify_tests.py` to confirm everything passes
+
+Create your own virtual environment, install the package in dev mode, then run the tests.
+
+
+GitHub Copilot: 
+
+User: # Task: Clean Up Exception Messages in prettytable
+
+Hey, the exception messages in this prettytable codebase are littered with exclamation marks — stuff like `"Invalid field name: f!"` or `"Field names must be unique!"`. It's confusing because users might think the `"!"` is part of their actual data. For example, someone sees `"Invalid field name: f!"` and wonders whether they accidentally passed `"f!"` instead of `"f"`.
+
+Python's built-in exceptions never use exclamation marks, and neither should we.
+
+Please clean up all exception messages: remove trailing `"!"`, replace mid-sentence `"!"` with `"."`, and make sure everything reads consistently (capitalization, punctuation, etc.).
+
+## What I need
+
+- All exception messages fixed — no exclamation marks
+- Existing tests still pass
+- CHANGELOG updated to mention this change
+- Validation methods should have docstrings and type annotations
+- Run `verify_tests.py` to confirm everything passes
+
+Create your own virtual environment, install the package in dev mode, then run the tests.
+
+
+GitHub Copilot: I'll help you clean up the exception messages in the prettytable codebase. Let me start by organizing the work and exploring the code.  
+
+Created 6 todos
+
+Searched for regex `raise.*!` (`**/*.py`), 14 results
+
+Now let me read the prettytable.py file to understand the structure and identify validation methods:   
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#330-330), lines 330 to 450
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#945-945), lines 945 to 960
+
+Let me search for all exception patterns to ensure I don't miss any: 
+
+Searched for regex `raise Exception` (`**/src/prettytable/*.py`), 20 results
+
+Let me get more context on the additional exceptions:    
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#248-248), lines 248 to 260
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#1030-1030), lines 1030 to 1065
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#374-374), lines 374 to 390
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#408-408), lines 408 to 422
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#318-318), lines 318 to 350
+
+Starting: *Fix exception messages (remove exclamation marks)* (2/6)
+
+Now I'll fix all the exception messages by removing exclamation marks: 
+
+Replacing 90 lines with 90 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Starting: *Add docstrings and type annotations to validation methods* (3/6)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#1-1), lines 1 to 50
+
+Now I'll add type annotations and docstrings to validation methods. First, let me add the typing import:    
+
+Replacing 12 lines with 13 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+Now let me add docstrings and type annotations to all validation methods:      
+
+Replacing 30 lines with 161 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Starting: *Update CHANGELOG* (4/6)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/CHANGELOG.md#1-1), lines 1 to 50
+
+Replacing 7 lines with 12 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/CHANGELOG.md)
+
+
+```
+
+```
+
+
+Starting: *Create virtual environment and install package* (5/6)
+
+Ran terminal command: python -m venv venv
+Completed with input: python -m venv venv
+
+Ran terminal command: python --version
+
+Ran terminal command: pip install virtualenv
+
+Ran terminal command: virtualenv venv
+
+Ran terminal command: .\venv\Scripts\Activate.ps1; pip install -e .
+
+Ran terminal command: if (Test-Path .git) { "Git repo exists" } else { "Not a git repo" }
+
+Ran terminal command: $env:SETUPTOOLS_SCM_PRETEND_VERSION="1.0.1"; pip install -e .
+
+Starting: *Run tests and verify_tests.py* (6/6)
+
+Ran terminal command: python -m pytest tests/test_prettytable.py -v
+
+Ran terminal command: pip install pytest
+
+Ran terminal command: python -m pytest tests/test_prettytable.py -v
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/86e10abcb94efaece9ab320b277e396a/GitHub.copilot-chat/chat-session-resources/8ab46fef-fe25-4f52-90b8-22aa6e44499b/toolu_vrtx_01PPbBsYWT7ESDzr6cgeTkjJ__vscode-1771832784489/content.txt)
+
+Ran terminal command: python verify_tests.py
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/86e10abcb94efaece9ab320b277e396a/GitHub.copilot-chat/chat-session-resources/8ab46fef-fe25-4f52-90b8-22aa6e44499b/toolu_vrtx_01UqGq6WFqrWK4v6H9C6LBnr__vscode-1771832784491/content.txt)
+
+I need to fix a few more exception messages that were missed. Let me search for and fix them:
+      
+
+Searched for text `Column length` (`**/src/prettytable/*.py`), 1 result
+
+Searched for text `More than one` (`**/src/prettytable/*.py`), 1 result
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#1210-1210), lines 1210 to 1225
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py#2065-2065), lines 2065 to 2073
+
+Replacing 44 lines with 44 lines in [](file:///c%3A/Users/v-shuliu1/test/0223/Claude-sonnet-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Ran terminal command: python verify_tests.py
+
+Ran terminal command: python -m pytest tests/test_prettytable.py -v
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/86e10abcb94efaece9ab320b277e396a/GitHub.copilot-chat/chat-session-resources/8ab46fef-fe25-4f52-90b8-22aa6e44499b/toolu_vrtx_0175oHApnD9LwciqKq6WJQRj__vscode-1771832784499/content.txt#82-82), lines 82 to 85
+
+Completed: *Run tests and verify_tests.py* (6/6)
+
+Perfect! I've successfully completed all the requested tasks:
+
+## Summary of Changes
+
+### 1. **Removed all exclamation marks from exception messages**
+   - Fixed 19 exception messages throughout prettytable.py
+   - Changed messages like `"Invalid field name: f!"` to `"Invalid field name: f"`
+   - Replaced mid-sentence exclamation marks with periods (e.g., `"Invalid value for {name}! Must be True or False."` became `"Invalid value for {name}. Must be True or False"`)
+   - Ensured all messages start with uppercase letters for consistency
+
+### 2. **Added type annotations to all validation methods**
+   - Added proper type hints using `typing` module (imported `Any`, `Callable`, `Dict`, `List`, `Optional`, `Sequence`, `Union`)
+   - All 15 validation methods now have complete type signatures with parameter and return types
+
+### 3. **Added comprehensive docstrings to validation methods**
+   - All validation methods now have Google-style docstrings
+   - Each includes description, `Args` section, and `Raises` section
+   - Improves code documentation and IDE support
+
+### 4. **Updated CHANGELOG.md**
+   - Added an "Unreleased" section documenting both changes
+
+### 5. **Testing verification**
+   - All 76 existing tests pass ✓
+   - All 52 verification tests pass ✓
+   - No breaking changes to the API
+
+The code now follows Python's standard exception formatting conventions, making error messages clearer and less confusing for users.
+
+Made changes.            
